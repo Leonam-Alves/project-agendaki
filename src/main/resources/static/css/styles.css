@@ -43,7 +43,6 @@ body {
     line-height: 1.5;
 }
 
-/* Header & Navigation */
 .site-header {
     position: sticky;
     top: 0;
@@ -138,6 +137,38 @@ body {
     font-weight: 600;
 }
 
+.logout-form {
+    display: inline-flex;
+    flex-direction: row;
+    margin: 0;
+    gap: 0;
+}
+
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.9rem;
+    margin: 0;
+    border: 1px solid var(--gray-700);
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--gray-200);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    white-space: nowrap;
+}
+
+.btn-logout:hover {
+    background-color: var(--white);
+    color: var(--black);
+    border-color: var(--white);
+}
+
 .nav-toggle {
     display: none;
     align-items: center;
@@ -157,7 +188,6 @@ body {
     background-color: var(--gray-800);
 }
 
-/* Main Layout */
 main {
     flex: 1;
     width: 100%;
@@ -166,7 +196,6 @@ main {
     padding: 0 1.5rem;
 }
 
-/* Hero Banner (Home) */
 .hero-panel {
     background-color: var(--white);
     border: 1px solid var(--gray-200);
@@ -217,7 +246,6 @@ main {
     flex-wrap: wrap;
 }
 
-/* Quick Access Grid */
 .quick-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -291,7 +319,6 @@ main {
     color: var(--gray-500);
 }
 
-/* Card Sections */
 section {
     background-color: var(--white);
     border: 1px solid var(--gray-200);
@@ -338,7 +365,6 @@ section h2 {
     color: var(--gray-500);
 }
 
-/* Buttons & Action Links */
 .link-acao,
 .btn-primary,
 button[type="submit"] {
@@ -397,7 +423,6 @@ button[type="submit"]:active {
     border-color: var(--black);
 }
 
-/* Tables */
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -464,7 +489,6 @@ tbody tr:hover {
     color: var(--black);
 }
 
-/* Monochromatic Status Badges */
 .status-badge {
     display: inline-flex;
     align-items: center;
@@ -514,7 +538,6 @@ tbody tr:hover {
     text-decoration: line-through;
 }
 
-/* Empty State */
 .empty-state {
     text-align: center;
     padding: 3rem 1.5rem;
@@ -548,7 +571,6 @@ tbody tr:hover {
     color: var(--gray-500);
 }
 
-/* Forms */
 form {
     display: flex;
     flex-direction: column;
@@ -619,7 +641,6 @@ select:focus {
     margin-top: 0.25rem;
 }
 
-/* Validation & Error States (Monochrome High-Contrast) */
 .campo-erro {
     border: 1.5px solid var(--black) !important;
     background-color: var(--gray-100) !important;
@@ -643,7 +664,6 @@ select:focus {
     display: none;
 }
 
-/* Error Page */
 .error-card {
     max-width: 520px;
     margin: 2rem auto;
@@ -673,7 +693,121 @@ select:focus {
     font-size: 0.95rem;
 }
 
-/* Footer */
+.login-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 2.25rem 2rem;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 0;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.login-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background-color: var(--black);
+    color: var(--white);
+    margin-bottom: 1rem;
+}
+
+.login-header h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--black);
+}
+
+.login-subtitle {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--gray-500);
+}
+
+.mensagem-sucesso {
+    color: var(--gray-900);
+    background-color: var(--gray-50);
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--gray-300);
+    border-left: 4px solid var(--gray-600);
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-align: left;
+    margin: 0;
+}
+
+.alerta-caixa {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    background-color: var(--gray-100);
+    border: 1px solid var(--black);
+    border-left: 4px solid var(--black);
+    border-radius: var(--radius-md);
+    color: var(--black);
+}
+
+.alerta-caixa-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--black);
+}
+
+.alerta-caixa-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.84rem;
+    line-height: 1.4;
+}
+
+.alerta-caixa-conteudo strong {
+    font-weight: 700;
+    color: var(--black);
+}
+
+.alerta-caixa-conteudo span {
+    color: var(--gray-700);
+}
+
+.btn-full {
+    width: 100%;
+    padding-top: 0.78rem;
+    padding-bottom: 0.78rem;
+    font-size: 0.95rem;
+}
+
+.login-note {
+    margin: 1.25rem 0 0;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--gray-500);
+}
+
 .site-footer {
     background-color: var(--white);
     border-top: 1px solid var(--gray-200);
@@ -737,6 +871,17 @@ select:focus {
 
     .site-nav a {
         padding: 0.65rem 0.85rem;
+    }
+
+    .logout-form {
+        width: 100%;
+        margin-top: 0.25rem;
+    }
+
+    .btn-logout {
+        width: 100%;
+        padding: 0.65rem 0.85rem;
+        justify-content: flex-start;
     }
 }
 

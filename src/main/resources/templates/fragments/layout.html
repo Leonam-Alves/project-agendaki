@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:fragment="head(title)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,7 +28,7 @@
                 </span>
             </a>
 
-            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+            <button type="button" class="nav-toggle" id="nav-toggle" sec:authorize="isAuthenticated()" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="3" y1="6" x2="21" y2="6"></line>
                     <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -34,13 +36,23 @@
                 </svg>
             </button>
 
-            <nav id="site-nav" class="site-nav" aria-label="Navegação principal">
+            <nav id="site-nav" class="site-nav" sec:authorize="isAuthenticated()" aria-label="Navegação principal">
                 <a th:href="@{/}">Início</a>
                 <a th:href="@{/agendamentos/novo}">Novo Agendamento</a>
                 <a th:href="@{/agendamentos}">Agendamentos</a>
                 <a th:href="@{/clientes}">Clientes</a>
                 <a th:href="@{/profissionais}">Profissionais</a>
                 <a th:href="@{/categorias}">Categorias</a>
+                <form th:action="@{/logout}" method="post" class="logout-form">
+                    <button type="submit" class="btn-logout">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Sair
+                    </button>
+                </form>
             </nav>
         </div>
     </header>
