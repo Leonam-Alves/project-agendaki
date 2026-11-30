@@ -1,44 +1,142 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/styles.css" />
-    <script src="/js/script.js" defer></script>
-    <title>Agendaki</title>
-</head>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Agendaki — Início')}"></head>
 <body>
     <header th:replace="~{fragments/layout :: header}"></header>
 
     <main>
+        <div class="hero-panel">
+            <div>
+                <span class="hero-eyebrow">Painel de Controle</span>
+                <h1 class="hero-title">Gestão de Agendamentos</h1>
+                <p class="hero-subtitle">Acompanhe os próximos horários e organize clientes, profissionais e especialidades em um único ambiente.</p>
+            </div>
+            <div class="hero-actions">
+                <a th:href="@{/agendamentos/novo}" class="btn-primary">+ Novo Agendamento</a>
+                <a th:href="@{/agendamentos}" class="btn-secondary">Ver todos</a>
+            </div>
+        </div>
+
+        <div class="quick-grid" aria-label="Atalhos principais">
+            <a th:href="@{/agendamentos/novo}" class="quick-card">
+                <div class="quick-card-top">
+                    <span class="quick-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="12" y1="12" x2="12" y2="18"></line>
+                            <line x1="9" y1="15" x2="15" y2="15"></line>
+                        </svg>
+                    </span>
+                    <span class="quick-arrow" aria-hidden="true">&rarr;</span>
+                </div>
+                <span class="quick-title">Novo Agendamento</span>
+                <span class="quick-desc">Marcar horário com profissional</span>
+            </a>
+
+            <a th:href="@{/clientes}" class="quick-card">
+                <div class="quick-card-top">
+                    <span class="quick-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </span>
+                    <span class="quick-arrow" aria-hidden="true">&rarr;</span>
+                </div>
+                <span class="quick-title">Clientes</span>
+                <span class="quick-desc">Consultar e cadastrar pacientes</span>
+            </a>
+
+            <a th:href="@{/profissionais}" class="quick-card">
+                <div class="quick-card-top">
+                    <span class="quick-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </span>
+                    <span class="quick-arrow" aria-hidden="true">&rarr;</span>
+                </div>
+                <span class="quick-title">Profissionais</span>
+                <span class="quick-desc">Equipe e registros ativos</span>
+            </a>
+
+            <a th:href="@{/categorias}" class="quick-card">
+                <div class="quick-card-top">
+                    <span class="quick-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                        </svg>
+                    </span>
+                    <span class="quick-arrow" aria-hidden="true">&rarr;</span>
+                </div>
+                <span class="quick-title">Categorias</span>
+                <span class="quick-desc">Especialidades disponíveis</span>
+            </a>
+        </div>
+
         <section>
-            <h2>Agendados Recentes</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Cliente</th>
-                        <th>Telefone</th>
-                        <th>Profissional</th>
-                        <th>Categoria</th>
-                        <th>Data</th>
-                        <th>Hora</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr th:each="agendamento : ${agendamentos}">
-                        <td th:text="${agendamento.id}"></td>
-                        <td th:text="${agendamento.clienteNome}"></td>
-                        <td th:text="${agendamento.clienteTelefone}"></td>
-                        <td th:text="${agendamento.profissionalNome}"></td>
-                        <td th:text="${agendamento.categoriaNome}"></td>
-                        <td th:text="${agendamento.data}"></td>
-                        <td th:text="${agendamento.hora}"></td>
-                        <td th:text="${agendamento.status}"></td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="section-header">
+                <div class="section-heading">
+                    <h2>Agendados Recentes</h2>
+                    <p class="section-subtitle">Últimos registros cadastrados no sistema</p>
+                </div>
+                <a th:href="@{/agendamentos}" class="btn-secondary">Histórico completo</a>
+            </div>
+
+            <div th:if="${#lists.isEmpty(agendamentos)}" class="empty-state">
+                <div class="empty-state-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                </div>
+                <h3>Nenhum agendamento recente</h3>
+                <p>Crie o primeiro agendamento para começar a acompanhar os horários aqui.</p>
+                <a th:href="@{/agendamentos/novo}" class="btn-primary">+ Novo Agendamento</a>
+            </div>
+
+            <div th:if="${!#lists.isEmpty(agendamentos)}" class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Telefone</th>
+                            <th>Profissional</th>
+                            <th>Categoria</th>
+                            <th>Data</th>
+                            <th>Hora</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="agendamento : ${agendamentos}">
+                            <td class="cell-id" th:text="'#' + ${agendamento.id}"></td>
+                            <td class="cell-strong" th:text="${agendamento.clienteNome}"></td>
+                            <td class="cell-mono" th:text="${agendamento.clienteTelefone}"></td>
+                            <td th:text="${agendamento.profissionalNome}"></td>
+                            <td th:text="${agendamento.categoriaNome}"></td>
+                            <td class="cell-mono" th:text="${agendamento.data}"></td>
+                            <td class="cell-mono" th:text="${agendamento.hora}"></td>
+                            <td>
+                                <span class="status-badge"
+                                      th:classappend="${agendamento.status != null} ? 'status-' + ${#strings.toLowerCase(agendamento.status)} : ''"
+                                      th:text="${agendamento.status}"></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
     </main>
 

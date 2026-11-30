@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/styles.css" />
-    <title>Agendaki - Erro</title>
-</head>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Agendaki — Erro')}"></head>
 <body>
     <header th:replace="~{fragments/layout :: header}"></header>
 
     <main>
-        <section>
+        <section class="error-card">
+            <div class="error-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+            </div>
             <h2>Algo deu errado</h2>
-            <p th:text="${mensagem}"></p>
-            <a th:href="@{/}">Voltar para a página inicial</a>
+            <p class="error-message" th:text="${mensagem}">Ocorreu um erro inesperado.</p>
+            <a th:href="@{/}" class="btn-primary">Voltar para a página inicial</a>
         </section>
     </main>
 

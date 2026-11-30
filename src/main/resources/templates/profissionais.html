@@ -1,39 +1,53 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/styles.css" />
-    <script src="/js/script.js" defer></script>
-    <title>Agendaki</title>
-</head>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Agendaki — Profissionais')}"></head>
 <body>
     <header th:replace="~{fragments/layout :: header}"></header>
 
     <main>
         <section>
-            <h2>Profissionais</h2>
-            <a th:href="@{/profissionais/novo}" class="link-acao">+ Novo Profissional</a>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Nome</th>
-                        <th>Registro (CRM)</th>
-                        <th>Telefone</th>
-                        <th>Categoria</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr th:each="profissional : ${profissionais}">
-                        <td th:text="${profissional.id}"></td>
-                        <td th:text="${profissional.nome}"></td>
-                        <td th:text="${profissional.registroProfissional}"></td>
-                        <td th:text="${profissional.telefone}"></td>
-                        <td th:text="${profissional.categoriaNome}"></td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="section-header">
+                <div class="section-heading">
+                    <h2>Profissionais</h2>
+                    <p class="section-subtitle">Equipe cadastrada, registros profissionais e especialidades</p>
+                </div>
+                <a th:href="@{/profissionais/novo}" class="link-acao">+ Novo Profissional</a>
+            </div>
+
+            <div th:if="${#lists.isEmpty(profissionais)}" class="empty-state">
+                <div class="empty-state-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <h3>Nenhum profissional cadastrado</h3>
+                <p>Cadastre profissionais para vinculá-los às categorias e atendimentos.</p>
+                <a th:href="@{/profissionais/novo}" class="btn-primary">+ Novo Profissional</a>
+            </div>
+
+            <div th:if="${!#lists.isEmpty(profissionais)}" class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Registro (CRM)</th>
+                            <th>Telefone</th>
+                            <th>Categoria</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="profissional : ${profissionais}">
+                            <td class="cell-id" th:text="'#' + ${profissional.id}"></td>
+                            <td class="cell-strong" th:text="${profissional.nome}"></td>
+                            <td class="cell-mono" th:text="${profissional.registroProfissional}"></td>
+                            <td class="cell-mono" th:text="${profissional.telefone}"></td>
+                            <td th:text="${profissional.categoriaNome}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
     </main>
 

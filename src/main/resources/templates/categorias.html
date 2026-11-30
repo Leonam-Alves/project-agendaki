@@ -1,35 +1,51 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/styles.css" />
-    <script src="/js/script.js" defer></script>
-    <title>Agendaki</title>
-</head>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Agendaki — Categorias')}"></head>
 <body>
     <header th:replace="~{fragments/layout :: header}"></header>
 
     <main>
         <section>
-            <h2>Categorias</h2>
-            <a th:href="@{/categorias/novo}" class="link-acao">+ Nova Categoria</a>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Nome</th>
-                        <th>Descrição</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr th:each="categoria : ${categorias}">
-                        <td th:text="${categoria.id}"></td>
-                        <td th:text="${categoria.nome}"></td>
-                        <td th:text="${categoria.descricao}"></td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="section-header">
+                <div class="section-heading">
+                    <h2>Categorias</h2>
+                    <p class="section-subtitle">Especialidades e áreas de atendimento configuradas</p>
+                </div>
+                <a th:href="@{/categorias/novo}" class="link-acao">+ Nova Categoria</a>
+            </div>
+
+            <div th:if="${#lists.isEmpty(categorias)}" class="empty-state">
+                <div class="empty-state-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+                </div>
+                <h3>Nenhuma categoria cadastrada</h3>
+                <p>Crie especialidades para organizar seus profissionais e agendamentos.</p>
+                <a th:href="@{/categorias/novo}" class="btn-primary">+ Nova Categoria</a>
+            </div>
+
+            <div th:if="${!#lists.isEmpty(categorias)}" class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="categoria : ${categorias}">
+                            <td class="cell-id" th:text="'#' + ${categoria.id}"></td>
+                            <td class="cell-strong" th:text="${categoria.nome}"></td>
+                            <td th:text="${categoria.descricao}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
     </main>
 

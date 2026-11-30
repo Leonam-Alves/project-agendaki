@@ -1,55 +1,72 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/styles.css" />
-    <script src="/js/script.js" defer></script>
-    <title>Agendaki</title>
-</head>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Agendaki — Novo Agendamento')}"></head>
 <body>
     <header th:replace="~{fragments/layout :: header}"></header>
 
     <main>
-        <section>
-            <h2>Novo Agendamento</h2>
-            <form id="form-agendamento" th:action="@{/agendamentos}" th:object="${agendamento}" method="post">
+        <section class="form-section">
+            <div class="section-header">
+                <div class="section-heading">
+                    <h2>Novo Agendamento</h2>
+                    <p class="section-subtitle">Selecione o cliente, profissional, especialidade e horário</p>
+                </div>
+                <a th:href="@{/agendamentos}" class="btn-secondary">Voltar</a>
+            </div>
 
+            <form id="form-agendamento" th:action="@{/agendamentos}" th:object="${agendamento}" method="post">
                 <p th:if="${erroNegocio != null}" th:text="${erroNegocio}" class="mensagem-erro"></p>
 
-                <label for="clienteId">Cliente:</label>
-                <select id="clienteId" th:field="*{clienteId}" th:errorclass="campo-erro">
-                    <option th:each="c : ${clientes}" th:value="${c.id}" th:text="${c.nome}"></option>
-                </select>
-                <p th:if="${#fields.hasErrors('clienteId')}" th:errors="*{clienteId}" class="mensagem-erro"></p>
+                <div class="form-grid">
+                    <div class="form-group form-group--full">
+                        <label for="clienteId">Cliente</label>
+                        <select id="clienteId" th:field="*{clienteId}" th:errorclass="campo-erro">
+                            <option th:each="c : ${clientes}" th:value="${c.id}" th:text="${c.nome}"></option>
+                        </select>
+                        <p th:if="${#fields.hasErrors('clienteId')}" th:errors="*{clienteId}" class="mensagem-erro"></p>
+                    </div>
 
-                <label for="profissionalId">Profissional:</label>
-                <select id="profissionalId" th:field="*{profissionalId}" th:errorclass="campo-erro">
-                    <option th:each="p : ${profissionais}" th:value="${p.id}" th:text="${p.nome}"></option>
-                </select>
-                <p th:if="${#fields.hasErrors('profissionalId')}" th:errors="*{profissionalId}" class="mensagem-erro"></p>
+                    <div class="form-group">
+                        <label for="profissionalId">Profissional</label>
+                        <select id="profissionalId" th:field="*{profissionalId}" th:errorclass="campo-erro">
+                            <option th:each="p : ${profissionais}" th:value="${p.id}" th:text="${p.nome}"></option>
+                        </select>
+                        <p th:if="${#fields.hasErrors('profissionalId')}" th:errors="*{profissionalId}" class="mensagem-erro"></p>
+                    </div>
 
-                <label for="categoriaId">Categoria:</label>
-                <select id="categoriaId" th:field="*{categoriaId}" th:errorclass="campo-erro">
-                    <option th:each="cat : ${categorias}" th:value="${cat.id}" th:text="${cat.nome}"></option>
-                </select>
-                <p th:if="${#fields.hasErrors('categoriaId')}" th:errors="*{categoriaId}" class="mensagem-erro"></p>
+                    <div class="form-group">
+                        <label for="categoriaId">Categoria</label>
+                        <select id="categoriaId" th:field="*{categoriaId}" th:errorclass="campo-erro">
+                            <option th:each="cat : ${categorias}" th:value="${cat.id}" th:text="${cat.nome}"></option>
+                        </select>
+                        <p th:if="${#fields.hasErrors('categoriaId')}" th:errors="*{categoriaId}" class="mensagem-erro"></p>
+                    </div>
 
-                <label for="descricao">Descrição:</label>
-                <textarea id="descricao" th:field="*{descricao}" placeholder="Descreva o agendamento" th:errorclass="campo-erro"></textarea>
-                <p th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}" class="mensagem-erro"></p>
+                    <div class="form-group">
+                        <label for="data">Data</label>
+                        <input id="data" th:field="*{data}" type="date" th:errorclass="campo-erro">
+                        <p th:if="${#fields.hasErrors('data')}" th:errors="*{data}" class="mensagem-erro"></p>
+                    </div>
 
-                <label for="data">Data:</label>
-                <input id="data" th:field="*{data}" type="date" th:errorclass="campo-erro">
-                <p th:if="${#fields.hasErrors('data')}" th:errors="*{data}" class="mensagem-erro"></p>
+                    <div class="form-group">
+                        <label for="hora">Hora</label>
+                        <input id="hora" th:field="*{hora}" type="time" th:errorclass="campo-erro">
+                        <p th:if="${#fields.hasErrors('hora')}" th:errors="*{hora}" class="mensagem-erro"></p>
+                    </div>
 
-                <label for="hora">Hora:</label>
-                <input id="hora" th:field="*{hora}" type="time" th:errorclass="campo-erro">
-                <p th:if="${#fields.hasErrors('hora')}" th:errors="*{hora}" class="mensagem-erro"></p>
+                    <div class="form-group form-group--full">
+                        <label for="descricao">Descrição</label>
+                        <textarea id="descricao" th:field="*{descricao}" placeholder="Descreva o motivo ou observações do agendamento" th:errorclass="campo-erro"></textarea>
+                        <p th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}" class="mensagem-erro"></p>
+                    </div>
+                </div>
 
                 <p id="mensagem-erro" class="mensagem-erro"></p>
 
-                <button type="submit">Enviar</button>
+                <div class="form-actions">
+                    <a th:href="@{/agendamentos}" class="btn-secondary">Cancelar</a>
+                    <button type="submit">Confirmar Agendamento</button>
+                </div>
             </form>
         </section>
     </main>
