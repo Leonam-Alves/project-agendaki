@@ -11,7 +11,6 @@
                     <h2>Novo Agendamento</h2>
                     <p class="section-subtitle">Selecione o cliente, profissional, especialidade e horário</p>
                 </div>
-                <a th:href="@{/agendamentos}" class="btn-secondary">Voltar</a>
             </div>
 
             <form id="form-agendamento" th:action="@{/agendamentos}" th:object="${agendamento}" method="post">
