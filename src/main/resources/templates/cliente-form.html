@@ -1,35 +1,45 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/styles.css" />
-    <script src="/js/script.js" defer></script>
-    <title>Agendaki</title>
-</head>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Agendaki — Novo Cliente')}"></head>
 <body>
     <header th:replace="~{fragments/layout :: header}"></header>
 
     <main>
-        <section>
-            <h2>Novo Cliente</h2>
+        <section class="form-section">
+            <div class="section-header">
+                <div class="section-heading">
+                    <h2>Novo Cliente</h2>
+                    <p class="section-subtitle">Preencha os dados para cadastrar um novo cliente</p>
+                </div>
+            </div>
+
             <form id="form-cliente" th:action="@{/clientes}" th:object="${cliente}" method="post">
+                <div class="form-grid">
+                    <div class="form-group form-group--full">
+                        <label for="nome">Nome</label>
+                        <input id="nome" th:field="*{nome}" type="text" placeholder="Insira o nome do cliente" th:errorclass="campo-erro">
+                        <p th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}" class="mensagem-erro"></p>
+                    </div>
 
-                <label for="nome">Nome:</label>
-                <input id="nome" th:field="*{nome}" type="text" placeholder="Insira o nome do cliente" th:errorclass="campo-erro">
-                <p th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}" class="mensagem-erro"></p>
+                    <div class="form-group">
+                        <label for="telefone">Telefone</label>
+                        <input id="telefone" th:field="*{telefone}" type="tel" placeholder="(xx) xxxxx-xxxx" th:errorclass="campo-erro">
+                        <p th:if="${#fields.hasErrors('telefone')}" th:errors="*{telefone}" class="mensagem-erro"></p>
+                    </div>
 
-                <label for="telefone">Telefone:</label>
-                <input id="telefone" th:field="*{telefone}" type="tel" placeholder="(xx) xxxxx-xxxx" th:errorclass="campo-erro">
-                <p th:if="${#fields.hasErrors('telefone')}" th:errors="*{telefone}" class="mensagem-erro"></p>
-
-                <label for="email">E-mail:</label>
-                <input id="email" th:field="*{email}" type="email" placeholder="email@exemplo.com" th:errorclass="campo-erro">
-                <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="mensagem-erro"></p>
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input id="email" th:field="*{email}" type="email" placeholder="email@exemplo.com" th:errorclass="campo-erro">
+                        <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="mensagem-erro"></p>
+                    </div>
+                </div>
 
                 <p id="mensagem-erro" class="mensagem-erro"></p>
 
-                <button type="submit">Enviar</button>
+                <div class="form-actions">
+                    <a th:href="@{/clientes}" class="btn-secondary">Cancelar</a>
+                    <button type="submit">Salvar Cliente</button>
+                </div>
             </form>
         </section>
     </main>

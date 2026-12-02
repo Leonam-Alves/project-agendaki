@@ -1,33 +1,41 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/styles.css" />
-    <script src="/js/script.js" defer></script>
-    <title>Agendaki</title>
-</head>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Agendaki — Nova Categoria')}"></head>
 <body>
     <header th:replace="~{fragments/layout :: header}"></header>
 
     <main>
-        <section>
-            <h2>Nova Categoria</h2>
-            <form id="form-categoria" th:action="@{/categorias}" th:object="${categoria}" method="post">
+        <section class="form-section">
+            <div class="section-header">
+                <div class="section-heading">
+                    <h2>Nova Categoria</h2>
+                    <p class="section-subtitle">Cadastre uma nova especialidade ou tipo de atendimento</p>
+                </div>
+            </div>
 
+            <form id="form-categoria" th:action="@{/categorias}" th:object="${categoria}" method="post">
                 <p th:if="${erroNegocio != null}" th:text="${erroNegocio}" class="mensagem-erro"></p>
 
-                <label for="nome">Nome:</label>
-                <input id="nome" th:field="*{nome}" type="text" placeholder="Ex: Cardiologia" th:errorclass="campo-erro">
-                <p th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}" class="mensagem-erro"></p>
+                <div class="form-grid">
+                    <div class="form-group form-group--full">
+                        <label for="nome">Nome</label>
+                        <input id="nome" th:field="*{nome}" type="text" placeholder="Ex: Cardiologia" th:errorclass="campo-erro">
+                        <p th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}" class="mensagem-erro"></p>
+                    </div>
 
-                <label for="descricao">Descrição:</label>
-                <textarea id="descricao" th:field="*{descricao}" placeholder="Descreva a especialidade" th:errorclass="campo-erro"></textarea>
-                <p th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}" class="mensagem-erro"></p>
+                    <div class="form-group form-group--full">
+                        <label for="descricao">Descrição</label>
+                        <textarea id="descricao" th:field="*{descricao}" placeholder="Descreva a especialidade" th:errorclass="campo-erro"></textarea>
+                        <p th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}" class="mensagem-erro"></p>
+                    </div>
+                </div>
 
                 <p id="mensagem-erro" class="mensagem-erro"></p>
 
-                <button type="submit">Enviar</button>
+                <div class="form-actions">
+                    <a th:href="@{/categorias}" class="btn-secondary">Cancelar</a>
+                    <button type="submit">Salvar Categoria</button>
+                </div>
             </form>
         </section>
     </main>

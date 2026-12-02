@@ -1,45 +1,65 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/styles.css" />
-    <script src="/js/script.js" defer></script>
-    <title>Agendaki</title>
-</head>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Agendaki — Agendamentos')}"></head>
 <body>
     <header th:replace="~{fragments/layout :: header}"></header>
 
     <main>
         <section>
-            <h2>Todos Agendamentos</h2>
-            <a th:href="@{/agendamentos/novo}" class="link-acao">+ Novo Agendamento</a>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Cliente</th>
-                        <th>Telefone</th>
-                        <th>Profissional</th>
-                        <th>Categoria</th>
-                        <th>Data</th>
-                        <th>Hora</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr th:each="agendamento : ${agendamentos}">
-                        <td th:text="${agendamento.id}"></td>
-                        <td th:text="${agendamento.clienteNome}"></td>
-                        <td th:text="${agendamento.clienteTelefone}"></td>
-                        <td th:text="${agendamento.profissionalNome}"></td>
-                        <td th:text="${agendamento.categoriaNome}"></td>
-                        <td th:text="${agendamento.data}"></td>
-                        <td th:text="${agendamento.hora}"></td>
-                        <td th:text="${agendamento.status}"></td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="section-header">
+                <div class="section-heading">
+                    <h2>Todos Agendamentos</h2>
+                    <p class="section-subtitle">Lista completa de atendimentos programados e realizados</p>
+                </div>
+                <a th:href="@{/agendamentos/novo}" class="link-acao">+ Novo Agendamento</a>
+            </div>
+
+            <div th:if="${#lists.isEmpty(agendamentos)}" class="empty-state">
+                <div class="empty-state-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                </div>
+                <h3>Nenhum agendamento encontrado</h3>
+                <p>Ainda não existem agendamentos registrados no sistema.</p>
+                <a th:href="@{/agendamentos/novo}" class="btn-primary">+ Novo Agendamento</a>
+            </div>
+
+            <div th:if="${!#lists.isEmpty(agendamentos)}" class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Telefone</th>
+                            <th>Profissional</th>
+                            <th>Categoria</th>
+                            <th>Data</th>
+                            <th>Hora</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="agendamento : ${agendamentos}">
+                            <td class="cell-id" th:text="'#' + ${agendamento.id}"></td>
+                            <td class="cell-strong" th:text="${agendamento.clienteNome}"></td>
+                            <td class="cell-mono" th:text="${agendamento.clienteTelefone}"></td>
+                            <td th:text="${agendamento.profissionalNome}"></td>
+                            <td th:text="${agendamento.categoriaNome}"></td>
+                            <td class="cell-mono" th:text="${agendamento.data}"></td>
+                            <td class="cell-mono" th:text="${agendamento.hora}"></td>
+                            <td>
+                                <span class="status-badge"
+                                      th:classappend="${agendamento.status != null} ? 'status-' + ${#strings.toLowerCase(agendamento.status)} : ''"
+                                      th:text="${agendamento.status}"></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
     </main>
 
